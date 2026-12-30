@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Randian - Authorization Callback</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #222; }
+  h1 { font-size: 20px; }
+  code, pre { background: #f4f4f4; border: 1px solid #e2e2e2; border-radius: 6px; }
+  pre { padding: 12px; white-space: pre-wrap; word-break: break-all; }
+  .hint { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1>Randian Amazon Ads API — Authorization Callback</h1>
+  <p class="hint">Copy the full URL below and paste it into the local script <code>get_token.py</code>.</p>
+  <pre id="full">(reading the request...)</pre>
+  <p id="code" class="hint"></p>
+  <script>
+    var q = new URLSearchParams(location.search);
+    var code = q.get("code") || "";
+    var state = q.get("state") || "";
+    var error = q.get("error") || "";
+    document.getElementById("full").textContent = location.href;
+    var out = "";
+    if (error) { out = "ERROR: " + error + " / " + (q.get("error_description") || ""); }
+    else if (code) { out = "authorization code received (state=" + state + ")"; }
+    else { out = "no code in URL"; }
+    document.getElementById("code").textContent = out;
+  </script>
+</body>
+</html>
